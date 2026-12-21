@@ -2,6 +2,7 @@
 
 ## 1.5.2 — 2026-12-21
 
+- **独立发行与插件市场收录**：由于 npm 的 `dsh-ds-whale` 归上游原作者所有，本分支改用独立的 npm 包名 `nomievo-dsh-ds-whale` 发布；`cordis.patch.yml` 的 loader 名同步更新，仓库地址指向 `NOMIEVO/dsh-ds-whale`，README 补充 DSH Plugin 市场收录声明与 npm 安装命令。
 - **修复分支归档下载识别**：`tar.gz` 形式的 GitHub 分支归档地址现在会被「立即更新」正确识别，不再错误回退到 npm 官方 tarball。
 - **版本更新跟当前 fork 分支**：检查更新改为读取 `NOMIEVO/dsh-ds-whale` 的 `main` 分支 `package.json`；点「立即更新」会下载该分支的 tarball 并按 `files` 清单覆盖安装，重启后生效。分支源不可用时才回退 npm / GitHub Releases。版本号现在从 `package.json` 动态读取；升级后旧缓存按当前版本作废。设置页的「复制更新命令」也改为指向分支的 Git 安装命令。
 - **放到桌面**：右键新增「放到桌面」，在桌面打开透明、鼠标可穿透的覆盖层，直接复用同一份 WhaleDock 与宿主接口：点击/戳击、表情、播报、余额详情、今日天气、设置、隐藏到侧边都与 Harness 内一致；可拖到桌面任意位置并记住；桌面菜单里的「收回 Harness」可切回来。透明区域不挡鼠标，桌面窗口直接复用原版 React 组件，不另做简化页面。

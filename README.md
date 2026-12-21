@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/whale.png" width="220" alt="dsh-ds-whale" />
+<img src="assets/whale.png" width="220" alt="nomievo-dsh-ds-whale" />
 
 # 🐳 dsh-ds-whale
 
@@ -13,6 +13,9 @@
 [![platform](https://img.shields.io/badge/platform-DSH%20Web%20UI-purple)](https://github.com/Iceseas)
 
 </div>
+
+
+> 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ---
 
@@ -84,24 +87,29 @@
 
 前置：DSH 桌面端或 `dsh web`，Node ≥ 20。
 
-**方式一：从 GitHub 装（推荐）**
+**方式一：从 npm 装（推荐）**
 
 ```bash
-# 把整个仓库装进当前 profile 的插件目录
-dsh plugin add github:Iceseas/dsh-ds-whale
+dsh plugin --profile web add nomievo-dsh-ds-whale
+```
+
+也可以直接从 GitHub 的 `main` 分支装：
+
+```bash
+dsh plugin add github:NOMIEVO/dsh-ds-whale
 ```
 
 装完重启 DSH（或重载插件），右下角出现小鲸鱼。若你的 DSH 版本没有 `plugin add`，用一次性的本地安装：
 
 ```bash
-git clone https://github.com/Iceseas/dsh-ds-whale.git
+git clone https://github.com/NOMIEVO/dsh-ds-whale.git
 # 然后在 DSH 里执行 plugin_manager action=install_bundle，target 填上面这个目录的绝对路径
 ```
 
 **方式二：手动放进去**
 
-1. 把仓库复制到 `<DSH_PROFILE_DIR>/node_modules/dsh-ds-whale`（`DSH_PROFILE_DIR` 一般是 `~/.dsh/profiles/desktop`）；
-2. 在该 profile 的 `package.json` 的 `dsh.profile.bundles` 里加 `"dsh-ds-whale"`；
+1. 把仓库复制到 `<DSH_PROFILE_DIR>/node_modules/nomievo-dsh-ds-whale`（`DSH_PROFILE_DIR` 一般是 `~/.dsh/profiles/desktop`）；
+2. 在该 profile 的 `package.json` 的 `dsh.profile.bundles` 里加 `"nomievo-dsh-ds-whale"`；
 3. 重启 DSH。
 
 **安装即用的前提**：DSH 里已经配好 DeepSeek 凭据（`DEEPSEEK_API_KEY`）**或**已经登录 DeepSeek 账号。两者都没有时挂件仍会出现，只是余额一栏会提示需要凭据。
@@ -110,26 +118,26 @@ git clone https://github.com/Iceseas/dsh-ds-whale.git
 
 > 本 fork 的内置更新已改为跟随 `NOMIEVO/dsh-ds-whale` 的 `main` 分支：设置页「检查更新 / 立即更新」直接读取并下载该分支，不用先发布 npm。下面的 `dsh plugin` 命令是上游通用安装方式。
 
-看当前版本：小鲸鱼面板 → 设置，最底部那行有 `版本 vX.Y.Z` 和「查看新版」（直通 Releases 列表）。最新版看 [Releases](https://github.com/Iceseas/dsh-ds-whale/releases)（1.0 起按正式版发布，仓库首页的 Releases 卡片和 `/releases/latest` 都会指向它；0.x 历史版本当时按 Pre-release 发，只影响展示，不影响安装和更新）。
+看当前版本：小鲸鱼面板 → 设置，最底部那行有 `版本 vX.Y.Z` 和「查看新版」（直通 Releases 列表）。最新版看 [Releases](https://github.com/NOMIEVO/dsh-ds-whale/releases)（1.0 起按正式版发布，仓库首页的 Releases 卡片和 `/releases/latest` 都会指向它；0.x 历史版本当时按 Pre-release 发，只影响展示，不影响安装和更新）。
 
-**装的时候没写版本号**（`github:Iceseas/dsh-ds-whale`）——跟默认分支最新，一条命令：
+**装的时候没写版本号**（`github:NOMIEVO/dsh-ds-whale`）——跟默认分支最新，一条命令：
 
 ```bash
-dsh plugin update dsh-ds-whale
+dsh plugin update nomievo-dsh-ds-whale
 ```
 
 **装的时候锁了 tag**（`.../dsh-ds-whale#vX.Y.Z`）——`update` 不会跨版本，要显式换 tag：
 
 ```bash
 # 把 vX.Y.Z 换成目标版本的 tag（在 Releases 里挑最新那个）
-dsh plugin add github:Iceseas/dsh-ds-whale#vX.Y.Z
+dsh plugin add github:NOMIEVO/dsh-ds-whale#vX.Y.Z
 ```
 
-**手工 zip / 手放目录安装的**：下载新的 `dsh-ds-whale-x.y.z.zip`，整份覆盖 `<DSH_PROFILE_DIR>/node_modules/dsh-ds-whale/`，再重启。
+**手工 zip / 手放目录安装的**：下载新的 `dsh-ds-whale-x.y.z.zip`，整份覆盖 `<DSH_PROFILE_DIR>/node_modules/nomievo-dsh-ds-whale/`，再重启。
 
 更新完都要**重启 DSH**——插件有宿主侧代码（`lib/index.js` 的路由与状态），热重载只换前端。
 
-> 多 profile 的环境（`desktop` / `web` 并存）记得带 `--profile`，例如 `dsh plugin update dsh-ds-whale --profile web`。
+> 多 profile 的环境（`desktop` / `web` 并存）记得带 `--profile`，例如 `dsh plugin update nomievo-dsh-ds-whale --profile web`。
 
 ## 🔐 数据与隐私
 

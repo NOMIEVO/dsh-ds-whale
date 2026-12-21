@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/whale.png" width="220" alt="dsh-ds-whale" />
+<img src="assets/whale.png" width="220" alt="nomievo-dsh-ds-whale" />
 
 # 🐳 dsh-ds-whale
 
@@ -13,6 +13,9 @@
 [![platform](https://img.shields.io/badge/platform-DSH%20Web%20UI-purple)](https://github.com/Iceseas)
 
 </div>
+
+
+> This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information. / 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ---
 
@@ -78,24 +81,29 @@ Install it into your DSH profile, reload once, and she shows up in the bottom-ri
 
 Prerequisites: DSH desktop app or `dsh web`, Node ≥ 20.
 
-**Option 1: install from GitHub (recommended)**
+**Option 1: install from npm (recommended)**
 
 ```bash
-# install the whole repo into the current profile's plugin directory
-dsh plugin add github:Iceseas/dsh-ds-whale
+dsh plugin --profile web add nomievo-dsh-ds-whale
+```
+
+You can also install straight from the GitHub `main` branch:
+
+```bash
+dsh plugin add github:NOMIEVO/dsh-ds-whale
 ```
 
 Restart DSH (or reload the plugin) and the whale appears in the bottom-right corner. If your DSH build has no `plugin add`, do a one-off local install:
 
 ```bash
-git clone https://github.com/Iceseas/dsh-ds-whale.git
+git clone https://github.com/NOMIEVO/dsh-ds-whale.git
 # then in DSH run plugin_manager action=install_bundle with target set to that directory's absolute path
 ```
 
 **Option 2: drop it in manually**
 
-1. Copy the repo to `<DSH_PROFILE_DIR>/node_modules/dsh-ds-whale` (`DSH_PROFILE_DIR` is usually `~/.dsh/profiles/desktop`);
-2. Add `"dsh-ds-whale"` to `dsh.profile.bundles` in that profile's `package.json`;
+1. Copy the repo to `<DSH_PROFILE_DIR>/node_modules/nomievo-dsh-ds-whale` (`DSH_PROFILE_DIR` is usually `~/.dsh/profiles/desktop`);
+2. Add `"nomievo-dsh-ds-whale"` to `dsh.profile.bundles` in that profile's `package.json`;
 3. Restart DSH.
 
 **What it needs to be useful right away**: DeepSeek credentials configured in DSH (`DEEPSEEK_API_KEY`) **or** a signed-in DeepSeek account. Without either, the widget still appears — the balance row just says credentials are needed.
@@ -104,26 +112,26 @@ git clone https://github.com/Iceseas/dsh-ds-whale.git
 
 > This fork's built-in updater follows `NOMIEVO/dsh-ds-whale` branch `main`: Check for updates / Update now read and download that branch without requiring an npm release. The `dsh plugin` commands below are the general upstream install path.
 
-To see the current version: whale panel → Settings; the bottom line shows `版本 vX.Y.Z` and "view new version" (goes to the Releases list). For the latest version see [Releases](https://github.com/Iceseas/dsh-ds-whale/releases) (from 1.0 on, releases are published as stable — the repo's Releases card and `/releases/latest` point at them; the 0.x history shipped as Pre-releases, which only affected display, not install or update).
+To see the current version: whale panel → Settings; the bottom line shows `版本 vX.Y.Z` and "view new version" (goes to the Releases list). For the latest version see [Releases](https://github.com/NOMIEVO/dsh-ds-whale/releases) (from 1.0 on, releases are published as stable — the repo's Releases card and `/releases/latest` point at them; the 0.x history shipped as Pre-releases, which only affected display, not install or update).
 
-**Installed without a version pin** (`github:Iceseas/dsh-ds-whale`) — tracks the default branch, one command:
+**Installed without a version pin** (`github:NOMIEVO/dsh-ds-whale`) — tracks the default branch, one command:
 
 ```bash
-dsh plugin update dsh-ds-whale
+dsh plugin update nomievo-dsh-ds-whale
 ```
 
 **Pinned to a tag** (`.../dsh-ds-whale#vX.Y.Z`) — `update` won't cross versions, switch the tag explicitly:
 
 ```bash
 # replace vX.Y.Z with the target tag (pick the latest one from Releases)
-dsh plugin add github:Iceseas/dsh-ds-whale#vX.Y.Z
+dsh plugin add github:NOMIEVO/dsh-ds-whale#vX.Y.Z
 ```
 
-**Installed from a zip / by hand**: download the new `dsh-ds-whale-x.y.z.zip`, overwrite `<DSH_PROFILE_DIR>/node_modules/dsh-ds-whale/` wholesale, restart.
+**Installed from a zip / by hand**: download the new `dsh-ds-whale-x.y.z.zip`, overwrite `<DSH_PROFILE_DIR>/node_modules/nomievo-dsh-ds-whale/` wholesale, restart.
 
 Either way, **restart DSH** afterwards — the plugin has host-side code (`lib/index.js` routes and state) and hot reload only swaps the front end.
 
-> Multi-profile setups (`desktop` + `web`) need `--profile`, e.g. `dsh plugin update dsh-ds-whale --profile web`.
+> Multi-profile setups (`desktop` + `web`) need `--profile`, e.g. `dsh plugin update nomievo-dsh-ds-whale --profile web`.
 
 ## 🔐 Data & privacy
 
