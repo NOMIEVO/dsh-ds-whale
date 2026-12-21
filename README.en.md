@@ -8,7 +8,7 @@
 
 [简体中文](README.md) · **English**
 
-[![version](https://img.shields.io/badge/version-1.5.0-blue)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.5.1-blue)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-DSH%20Web%20UI-purple)](https://github.com/Iceseas)
 
@@ -22,7 +22,7 @@ Install it into your DSH profile, reload once, and she shows up in the bottom-ri
 
 > **1.0 stable**: APIs and settings are frozen. The headline addition is **swapping poses right in Settings** — upload jpg / png / webp / bmp and the browser removes the background, crops and scales it; no scripts, no file juggling.
 
-> **New in 1.5.0**: the right-click menu can move the full whale onto your desktop anywhere (same feature set, mouse passes through empty areas); "Thinking & reply" shows the current reasoning and response as a live typewriter bubble styled and sized like today's weather bubble, even while DSH is in the background, and includes a message box plus send button so you can post straight to the current conversation; the balance bubble hides after 10 seconds without interaction; whale and bubble drop shadows are gone.
+> **New in 1.5.1**: the right-click menu can move the full whale onto your desktop anywhere (same feature set, mouse passes through empty areas); "Thinking & reply" shows the current reasoning and response as a live typewriter bubble styled and sized like today's weather bubble, even while DSH is in the background, and includes a message box plus send button so you can post straight to the current conversation; the balance bubble hides after 10 seconds without interaction; whale and bubble drop shadows are gone.
 
 ## ✨ What it does
 
@@ -44,7 +44,7 @@ Install it into your DSH profile, reload once, and she shows up in the bottom-ri
 | ⚠️ | **Anomalous turn** | When a turn costs at least 5× the median of the last 20 turns (and at least ¥0.01 more), the narration marks it "⚠ N× pricier than usual" and the last round in Overview turns amber; fewer than 5 samples means no judgement |
 | 📈 | **Cache hit rate · spend trend** | The token line in Overview now ends with the cache hit rate (≥80% green / ≥50% grey / lower amber); Usage has a 14-day bar chart with the daily average, falling back to the local estimate for days without observations |
 | 🧮 | **Balance composition** | A 3px split bar under "topped-up / granted" in the hero card; hover for the percentages, no extra height |
-| 🔄 | **New-version hint** | The host checks GitHub Releases every 6 hours (retries after 30 minutes on failure, caches to disk, stays silent offline or rate-limited); the settings page footer shows "up to date" or "new version vX", and you can check manually |
+| 🔄 | **New-version hint** | The host checks the fork's `main` branch every 6 hours (GitHub API reads `package.json`; retries after 30 minutes, caches to disk, stays silent offline or rate-limited). "Update now" downloads the fork main tarball and replaces files from the package `files` list; restart to apply. Falls back to npm / GitHub Releases if the fork is unavailable. The settings page shows "up to date" or "new version vX", and you can check manually |
 | 🚨 | **Balance / budget alerts** | Below the warning line or over today's budget she switches to the panicking face and narrates it, with "top up" / "see usage" / "got it" buttons |
 | 📒 | **Usage ledger** | Inside the **Records** tab: filter by today / last 7 days / all time, search by model or date, entries grouped by day; clear today, clear all, reset baseline |
 | ⚙️ | **Settings page** | A dedicated "小鲸鱼 / Whale" page in **DSH Settings → left nav** (right below 喵记忆), plus the host-generated form at **DSH Settings → Plugins → dsh-ds-whale**. "Open whale settings" in the right-click menu jumps straight to it |
@@ -101,6 +101,8 @@ git clone https://github.com/Iceseas/dsh-ds-whale.git
 **What it needs to be useful right away**: DeepSeek credentials configured in DSH (`DEEPSEEK_API_KEY`) **or** a signed-in DeepSeek account. Without either, the widget still appears — the balance row just says credentials are needed.
 
 ## ⬆️ Update
+
+> This fork's built-in updater follows `NOMIEVO/dsh-ds-whale` branch `main`: Check for updates / Update now read and download that branch without requiring an npm release. The `dsh plugin` commands below are the general upstream install path.
 
 To see the current version: whale panel → Settings; the bottom line shows `版本 vX.Y.Z` and "view new version" (goes to the Releases list). For the latest version see [Releases](https://github.com/Iceseas/dsh-ds-whale/releases) (from 1.0 on, releases are published as stable — the repo's Releases card and `/releases/latest` point at them; the 0.x history shipped as Pre-releases, which only affected display, not install or update).
 
