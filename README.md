@@ -8,7 +8,7 @@
 
 **简体中文** · [English](README.en.md)
 
-[![version](https://img.shields.io/badge/version-1.5.1-blue)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.5.2-blue)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-DSH%20Web%20UI-purple)](https://github.com/Iceseas)
 
@@ -22,7 +22,7 @@
 
 > **1.0 正式版**：接口与设置项已冻结。最大的新增是**设置页直接换立绘**——上传 jpg / png / webp / bmp，自动去白底、按人物裁切缩放，不用再跑脚本，也不用手动换文件。
 
-> **1.5.1 新增**：右键「放到桌面」可把完整小鲸鱼放到桌面任意位置（同一套功能，透明区域不挡鼠标）；右键「思考与对话」用天气气泡同款样式的打字机实时显示当前思考与回复，DSH 在后台也会更新，气泡底部还带聊天输入框和发送按钮，可直接给当前对话发消息；余额气泡 10 秒无互动自动收起；去掉鲸鱼与余额气泡的投影。
+> **1.5.2 新增**：右键「放到桌面」可把完整小鲸鱼放到桌面任意位置（同一套功能，透明区域不挡鼠标）；右键「思考与对话」用天气气泡同款样式的打字机实时显示当前思考与回复，DSH 在后台也会更新，气泡底部还带聊天输入框和发送按钮，可直接给当前对话发消息；余额气泡 10 秒无互动自动收起；去掉鲸鱼与余额气泡的投影。
 
 ## ✨ 它做什么
 
